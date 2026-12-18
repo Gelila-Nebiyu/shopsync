@@ -1,0 +1,31 @@
+# One command to run everything:  docker compose up --build
+# App: http://localhost:3000   PostgreSQL: localhost:5432 (user/password/db: shopsync)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shopsync
+      POSTGRES_PASSWORD: shopsync
+      POSTGRES_DB: shopsync
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shopsync -d shopsync"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://shopsync:shopsync@db:5432/shopsync
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

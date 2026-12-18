@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["esnext", "webworker"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": { "@/*": ["./src/*"] },
+    "types": []
+  },
+  "include": ["src/sw/**/*.ts", "src/lib/**/*.ts"],
+  "exclude": ["src/lib/client/use-shop.ts", "src/lib/client/register-sw.ts", "src/lib/client/auto-sync.ts"]
+}
